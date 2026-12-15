@@ -109,38 +109,25 @@ function toggleTheme(){
 let th = localStorage.getItem('asfc_theme') || 'light';
 document.documentElement.setAttribute('data-theme', th);
 let ii=0; let tm=setInterval(()=>{ ii+=12; let b=document.getElementById('loadBar'); if(b) b.style.width=ii+'%'; if(ii>=100){ clearInterval(tm); setTimeout(()=>document.getElementById('splash').style.display='none',200); } },90);
-let authMode='up';
-function openSignUp(){ switchAuthMode('up'); document.getElementById('authModal').classList.add('open'); }
-function openSignIn(){ switchAuthMode('in'); document.getElementById('authModal').classList.add('open'); }
-function openAuth(){ openSignUp(); }
-function switchAuthMode(m){ authMode=m; let up=document.getElementById('tabUp'); let inn=document.getElementById('tabIn'); if(up) up.className=m==='up'?'sel':''; if(inn) inn.className=m==='in'?'sel':''; let title=document.getElementById('authTitle'); if(title) title.textContent=m==='up'?'Create your free account':'Welcome back - Sign in'; let hint=document.getElementById('authHint'); if(hint) hint.textContent=m==='up'?'New here? Create a code like S01. It is saved on this device only.':'Returning? Enter the same code + password you used to sign up.'; let btn=document.getElementById('authBtn'); if(btn) btn.textContent=m==='up'?'Create account':'Sign in'; let sw=document.getElementById('authSwitchText'); if(sw) sw.innerHTML=m==='up'?'Already have an account? <a href="#" onclick="switchAuthMode(\'in\');return false">Sign in instead</a>':'New here? <a href="#" onclick="switchAuthMode(\'up\');return false">Create account instead</a>'; }
+function openAuth(){ document.getElementById('authModal').classList.add('open'); }
 function closeModal(id){ document.getElementById(id).classList.remove('open'); }
 document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click', e=>{ if(e.target===m) m.classList.remove('open'); }));
 function showMsg(t, txt){ document.getElementById('msgTitle').textContent=t; document.getElementById('msgText').textContent=txt; document.getElementById('msgModal').classList.add('open'); }
 function saveAuth(){
   let n=document.getElementById('aName').value.trim() || 'S01';
-  let pass=document.getElementById('aPass').value.trim();
-  let users={}; try{ users=JSON.parse(localStorage.getItem('asfc_users')||'{}'); }catch(e){ users={}; }
-  if(authMode==='up'){
-    if(users[n]){ showMsg('Account already exists', n+' already has an account on this device. Tap Sign in instead, with the same code + password.'); return; }
-    if(!pass){ showMsg('Password needed','For sign up, pick any password, e.g. 1234. It is demo only, saved on this device.'); return; }
-    users[n]={pass:pass, role:document.getElementById('aRole').value};
-    localStorage.setItem('asfc_users', JSON.stringify(users));
-    localStorage.setItem('asfc_user', JSON.stringify({name:n, role:document.getElementById('aRole').value}));
-    document.getElementById('profileInfo').textContent=n+' - '+document.getElementById('aRole').value;
-    closeModal('authModal'); showMsg('Account created '+n, 'Sign up done. Next time, use Sign in with the same code + password.');
-  } else {
-    let u=users[n];
-    if(!u){ showMsg('No account found', 'No account for '+n+' on this device. Tap Create account instead.'); return; }
-    if(u.pass!==pass){ showMsg('Wrong password', 'That password does not match the one you used at sign up on this device.'); return; }
-    localStorage.setItem('asfc_user', JSON.stringify({name:n, role:u.role}));
-    document.getElementById('profileInfo').textContent=n+' - '+u.role;
-    closeModal('authModal'); showMsg('Welcome back '+n, 'Signed in. Your reports are still here.');
-  }
+  localStorage.setItem('asfc_user', JSON.stringify({name:n, role:document.getElementById('aRole').value}));
+  document.getElementById('profileInfo').textContent = n+' - '+document.getElementById('aRole').value;
+  closeModal('authModal'); showMsg('Welcome '+n, 'You are signed in on this device. Now create your first real AI report.');
 }
-function saveKey(){ showMsg('No key needed', 'You do not need a key. Real AI is already ON for everyone. The key is saved once by the owner in Netlify.'); }
-
-/* No key in browser. Key lives in Netlify only. */
+function saveKey(){
+  let k=document.getElementById('gemKey').value.trim();
+  if(!k){ showMsg('Key missing','Paste your Gemini key from AI Studio.'); return; }
+  localStorage.setItem('gem_key', k);
+  document.getElementById('keyStatus').textContent='Key saved in this browser. Real AI is ON.';
+  showMsg('Real AI is ON','Your app will now call Gemini for real reasons, not generic tips.');
+}
+document.getElementById('gemKey').value = localStorage.getItem('gem_key') || '';
+if(localStorage.getItem('gem_key')) document.getElementById('keyStatus').textContent='Key saved. Real AI is ON.';
 document.getElementById('fImage').addEventListener('change', e=>{
   let f=e.target.files[0]; if(!f) return; let r=new FileReader();
   r.onload=()=>{ let img=document.getElementById('imgPreview'); img.src=r.result; img.style.display='block'; };
@@ -149,11 +136,12 @@ document.getElementById('fImage').addEventListener('change', e=>{
 function getReports(){ try{ return JSON.parse(localStorage.getItem('asfc_reports')||'[]'); }catch(e){ return []; } }
 function saveReports(r){ localStorage.setItem('asfc_reports', JSON.stringify(r)); }
 async function callRealAI(prompt, imageData){
+  let key=localStorage.getItem('gem_key'); if(!key) return null;
   try{
-    let res = await fetch('/.netlify/functions/feedback', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({prompt: prompt, imageData: imageData})});
-    if(!res.ok) return null;
-    let j = await res.json();
-    return j.text || null;
+    let parts=[{text:prompt}];
+    if(imageData) parts.push({inline_data:{mime_type:'image/jpeg', data:imageData.split(',')[1]}});
+    let res=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key='+key, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({contents:[{parts:parts}]})});
+    let j=await res.json(); return j.candidates?.[0]?.content?.parts?.[0]?.text || null;
   }catch(e){ return null; }
 }
 async function makeReport(){
