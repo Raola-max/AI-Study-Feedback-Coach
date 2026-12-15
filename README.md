@@ -1,50 +1,54 @@
-AI Study Feedback Coach - Separate Files Version
+AI Study Feedback Coach
+Know why you failed, not just your score.
+For secondary and university students in Nigeria.
+
+Built for The AI Academy Nigeria Ideathon.
+Implemented by RAIN. Sponsored by Meta, with 3MTT, NITDA / NCAIR.
+
+Live demo: https://ai-study-feedback-coach.netlify.app/
+
+What it does
+Pick Secondary or University. Pick your course. Snap your result. Paste one answer you got wrong.
+
+Real AI reads that answer and gives you the real reason you lost marks, your top 3 fixes, your weakest concept, and a simple 7 day plan.
+
+Use a code like S01. No real names, no school, no exam number, no matric number.
 
 Files
-index.html - structure, all pages
-style.css - all colours, layout, dark mode, clean white/grey/black with purple accent only
-app.js - all logic, course lists, Gemini real AI, reports, auth demo
-README.md - this file
+index.html - Pages.
+style.css - Colours and layout
+app.js - Logic.
+README.md - This file
+netlify/functions/feedback.js - Small server part for Gemini
+Please use small letters: index.html, app.js. Netlify will show a blank page for Index.html or App.js.
 
-Courses included
-Computer Engineering: CPE 201 to CPE 405 (Digital Logic, Architecture, Data Structures, OS, Networks, Database, Microprocessors, Embedded, AI, Cybersecurity)
-Software Engineering: SEN 201 to SEN 405 (Programming, Web, Mobile, Testing, Cloud, ML, DevOps, HCI)
-Administration: ADM 201 to ADM 405 (Management, HR, Marketing, Finance, Business Law, Entrepreneurship, Strategic Management, Public Admin, Project Management)
-General / Other: MTH, ENG, PHY, CHM, BIO, GST, ECO, ACC
-Plus: Type any course - pick "Other - Type my course below" and edit code + title freely.
+Courses
+Computer Engineering: CPE 201 to CPE 405 - Digital Logic, Architecture, Data Structures, OS, Networks, Database, Embedded, AI, Cybersecurity
+Software Engineering: SEN 201 to SEN 405 - Programming, Web, Mobile, Testing, Cloud, ML, DevOps, HCI
+Administration: ADM 201 to ADM 405 - Management, HR, Marketing, Finance, Business Law, Entrepreneurship, Strategic Management
+General: MTH, ENG, PHY, CHM, BIO, GST, ECO, ACC
+Not listed? Pick Other and type any course. The code and title boxes are editable.
 
-Run locally in VS Code (do this BEFORE GitHub)
-Create a folder on your laptop, e.g. AI-Study-Feedback-Coach
-Copy index.html, style.css, app.js into that SAME folder. Do not put them in subfolders.
-Open VS Code > File > Open Folder > pick that folder.
-Right-click index.html > Open with Live Server. If you do not have Live Server, install it: Extensions > search "Live Server" > Install.
-Alternative without extension: double-click index.html, or in VS Code terminal run: npx serve . then open the link shown.
-Test:
-Home loads, Sign in / Sign up visible top right
-New Feedback > University > Department = Computer Engineering > Pick CPE 203
-Change Department to Software Engineering > Pick SEN 301, then Administration > Pick ADM 301
-Type your own course: pick Other, edit code/title
-Add score, paste 1 answer, tick consent, Get feedback
-Settings > paste Gemini key > Save > create another report to see REAL AI label
-Dark mode toggle works, My Reports saves, Download CSV works
-Fix anything in VS Code, refresh browser, test again.
+Sign up and Sign in
+Top right, on every page.
 
-Push to GitHub (only after local test passes)
-In VS Code terminal, in the project folder:
-   git init
-   git add index.html style.css app.js README.md
-   git commit -m "Separate files + CPE SEN ADM courses + real AI"
-   git branch -M main
-   git remote add origin https://github.com/Raola-max/AI-Study-Feedback-Coach.git
-   git push -u origin main
-If repo already exists, skip git init and remote add, just do add/commit/push.
-If GitHub asks, replace existing files. Do NOT keep old single-file index.html and new files mixed - the new index.html needs style.css and app.js in the same folder.
-On Netlify: Site settings > Build - Publish directory should be . or blank, not a subfolder. Redeploy. Check live link again.
+Sign up: For someone new. Creates an account on that device. Example: S01 / 1234.
+Sign in: For someone returning. Checks the same code and password.
+If the password is wrong, it says Wrong password. This is a demo login for the Ideathon.
 
-Real AI - Gemini key
-Get free key at aistudio.google.com > Get API Key
-Paste in app > Settings > Save key. Key stays in browser localStorage only, never in code.
-Without key: app shows SMART DEMO label, never pretends to be real AI.
+Real AI - No key for users
+Students, parents and teachers do not need a key. They just open the link and use the app.
 
-Privacy
-Use codes like S01. No real names, schools, exam numbers, or matric numbers. Crop photos to show only marks/questions.
+
+If the app shows SMART DEMO, the key is not in Netlify yet, or Netlify has not redeployed.
+
+
+Push to GitHub
+This project uses branch master. Netlify Production branch is master.
+
+git checkout master
+git add .
+git commit -m "Final: separate files + CPE SEN ADM + Real AI via Netlify"
+git push
+
+
