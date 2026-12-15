@@ -1,0 +1,123 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI Study Feedback Coach - Full App</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 rx=%2720%27 fill=%27%236C5CE7%27/%3E%3Ctext x=%2750%27 y=%2768%27 font-size=%2758%27 text-anchor=%27middle%27 fill=%27white%27 font-family=%27Arial%27 font-weight=%27bold%27%3EA%3C/text%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Inter,system-ui,Arial}
+:root{--bg:#F8F7FF;--card:#fff;--text:#1A1A2E;--mut:#666;--line:#E8E6FF;--pri:#6C5CE7;--pri2:#A29BFE;--good:#E8FDF0;--warn:#FFF4D6;--soft:#EDEBFF}
+[data-theme="dark"]{--bg:#12121E;--card:#1E1E30;--text:#F2F2FF;--mut:#B8B8D0;--line:#2E2E44;--pri:#A29BFE;--pri2:#6C5CE7;--good:#1A2E22;--warn:#332A10;--soft:#2A2A40}
+body{background:var(--bg);color:var(--text)}
+a{color:var(--pri);text-decoration:none}
+button{cursor:pointer;border:0}
+#splash{position:fixed;inset:0;background:#6C5CE7;color:#fff;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+#splash h1{font-size:42px}.loader{width:180px;height:8px;background:rgba(255,255,255,.3);border-radius:99px;overflow:hidden}.loader div{height:100%;width:0;background:#fff;transition:width .2s}
+header{max-width:1120px;margin:auto;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.logo{font-weight:900;font-size:20px}.logo span{background:var(--pri);color:#fff;padding:4px 9px;border-radius:10px}
+nav{display:flex;gap:6px;flex-wrap:wrap}nav button{background:var(--soft);color:var(--text);padding:9px 13px;border-radius:99px;font-weight:700}nav button.active{background:var(--pri);color:#fff}
+.wrap{max-width:1120px;margin:auto;padding:10px 20px 60px}
+.page{display:none}.page.show{display:block}
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:20px;margin:16px 0}@media(max-width:760px){.hero{grid-template-columns:1fr}}
+.hero h1{font-size:48px;line-height:1.05}.hero h1 em{color:var(--pri);font-style:normal}.hero p{color:var(--mut);line-height:1.6;margin:14px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;margin:14px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:700px){.grid2{grid-template-columns:1fr}}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}@media(max-width:760px){.grid3{grid-template-columns:1fr}}
+.kpi{font-size:28px;font-weight:900}.mut{color:var(--mut);line-height:1.6}.small{font-size:13px}
+label{font-weight:700;display:block;margin:14px 0 6px}input,select,textarea{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--text);font-size:16px}
+.btn{background:var(--pri);color:#fff;padding:13px 18px;border-radius:99px;font-weight:800;width:100%;font-size:16px;margin-top:14px}.btn2{background:var(--soft);color:var(--text);padding:11px 14px;border-radius:99px;font-weight:700}.btnrow{display:flex;gap:10px;flex-wrap:wrap}.btnrow>*{flex:1}
+.badge{display:inline-block;background:var(--soft);color:var(--pri);padding:6px 10px;border-radius:99px;font-size:13px;font-weight:800}
+.bar{height:10px;background:var(--soft);border-radius:99px;overflow:hidden;margin:6px 0 10px}.bar i{display:block;height:100%;background:var(--pri)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:90;display:none;align-items:flex-end;justify-content:center}.modal.open{display:flex}.sheet{background:var(--card);width:100%;max-width:680px;max-height:88vh;overflow:auto;border-radius:22px 22px 0 0;padding:20px;position:relative}
+.close{position:absolute;right:16px;top:12px;background:var(--soft);width:36px;height:36px;border-radius:99px;font-size:20px}
+.pill{border:1px solid var(--line);padding:10px 12px;border-radius:99px;cursor:pointer;background:var(--card);color:var(--text)}.pill.sel{background:var(--pri);color:#fff;border-color:var(--pri)}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:10px;border-bottom:1px solid var(--line);text-align:left}
+.toggle{display:flex;justify-content:space-between;align-items:center}
+.switch{width:52px;height:28px;background:#888;border-radius:99px;position:relative}.switch:after{content:"";position:absolute;width:22px;height:22px;background:#fff;border-radius:50%;top:3px;left:3px;transition:.2s}[data-theme="dark"] .switch{background:var(--pri)}[data-theme="dark"] .switch:after{left:27px}
+</style></head><body>
+
+<div id="splash"><div style="font-size:64px;font-weight:900;background:#fff;color:#6C5CE7;width:88px;height:88px;border-radius:24px;display:flex;align-items:center;justify-content:center">A</div><h1>AI Study Feedback Coach</h1><p>Know why you failed, not just that you failed.</p><div class="loader"><div id="loadBar"></div></div><p class="small" id="loadTxt">Loading your app...</p></div>
+<header><div class="logo"><span>A</span> Study Feedback Coach</div><nav><button data-page="home" class="active">Home</button><button data-page="feedback">New Feedback</button><button data-page="reports">My Reports</button><button data-page="plan">Study Plan</button><button data-page="parents">For Parents / Teachers</button><button data-page="settings">Settings</button></nav><button class="btn2" onclick="toggleTheme()" id="themeBtn">Dark mode: Off</button></header>
+<div class="wrap">
+<section class="page show" id="page-home">
+<div class="hero"><div><span class="badge">DEMO - The AI Academy Nigeria Ideathon 2026</span><h1>Know <em>why</em> you failed, not just that you failed.</h1><p>Upload your answers. Get your error pattern, your score by topic, your top 3 fixes, and a 7-day plan. Students use the first report free.</p><div class="btnrow"><button class="btn" onclick="go('feedback')">Get Your First Free Report</button><button class="btn2" onclick="go('reports')">See my reports</button></div><p class="small">Demo only. Use code like S01. Do not enter real name, school, or exam number.</p></div>
+<div class="card"><h3>Try the sample in 10 seconds</h3><p class="mut">Ada, SS3, Mathematics, Score 42 / 100, Target 65</p><div style="margin-top:12px"><b>Quadratic Equations</b><div class="bar"><i style="width:20%"></i></div><b>Simultaneous Equations</b><div class="bar"><i style="width:35%"></i></div><b>Trigonometry</b><div class="bar"><i style="width:45%"></i></div><b>Statistics</b><div class="bar"><i style="width:65%"></i></div></div><button class="btn" onclick="showSample()">See full sample report</button></div></div>
+<div class="grid3"><div class="card"><div class="kpi" id="kTotal">0</div><p class="mut">Reports created on this device</p></div><div class="card"><div class="kpi" id="kAvg">-</div><p class="mut">Average last score</p></div><div class="card"><div class="kpi">7 days</div><p class="mut">Every plan is focused, not the full syllabus</p></div></div>
+<div class="card"><h2>How it works</h2><div class="grid3"><div><b>1. Tell us the exam</b><p class="mut">Subject, exam type, last score, and what you think went wrong.</p></div><div><b>2. Get your feedback</b><p class="mut">Error pattern, score by topic, and top 3 fixes in plain language.</p></div><div><b>3. Fix it in 7 days</b><p class="mut">Daily plan on weak topics only, plus a 5-question retest.</p></div></div></div>
+<div class="card" id="sample"><span class="badge">SAMPLE - Fictional example</span><h2 style="margin-top:10px">Sample Report: Ada, SS3, Mathematics - 42 / 100</h2><p class="mut">Target 65. Error pattern: Calculation errors 4, Concept 2, Misreading 2, Incomplete 2.</p><h3 style="margin-top:14px">Top 3 fixes</h3><p>1. Slow down the last step. Check minus signs. This cost 12 marks.<br>2. For Quadratics, practise factorisation first, then formula.<br>3. Read the last line of the question again before you start.</p><h3 style="margin-top:14px">7-day plan</h3><p>Day 1: Quadratics factorisation, 45 min. Day 2: Quadratics formula, 45 min. Day 3: Simultaneous equations, 40 min. Day 4: Trigonometry ratios, 40 min. Day 5: Misreading drill, 30 min. Day 6: Mixed revision, 45 min. Day 7: 5-question retest.</p><h3 style="margin-top:14px">Retest - 5 questions</h3><p>1. Solve x2 + 5x + 6 = 0 by factorisation.<br>2. Solve 2x2 - 3x - 2 = 0 by factorisation.<br>3. Solve x2 - 4x + 3 = 0 by formula.<br>4. If roots are 2 and -3, form the quadratic equation.<br>5. Rectangle length x+3, width x, area 10. Form and solve.</p></div>
+</section>
+
+<section class="page" id="page-feedback">
+<h1>New Feedback Report</h1><p class="mut">Answer 5 questions. You get a plan you can save, share, and download.</p>
+<div class="card">
+<label>Your code (use S01, not real name)</label><input id="fCode" placeholder="e.g. S01">
+<label>1. What exam are you preparing for?</label><select id="fExam"><option>WAEC</option><option>JAMB</option><option>NECO</option><option>University semester exam</option><option>Other</option></select>
+<label>2. Which subject?</label><select id="fSubject" onchange="setTopics()"><option>Mathematics</option><option>English Language</option><option>Physics</option><option>Chemistry</option><option>Biology</option><option>Economics</option><option>Other</option></select>
+<p class="small mut" id="topicNote"></p>
+<label>3. What was your last score in that subject? (0 to 100)</label><input id="fScore" type="number" min="0" max="100" placeholder="e.g. 30">
+<label>4. What do you think caused the low score?</label><select id="fCause"><option>I did not understand the topics</option><option>I made calculation / careless errors</option><option>I misread the questions</option><option>I ran out of time</option><option>I did not finish / incomplete answers</option><option>Not sure</option></select>
+<label>5. Paste 1 answer you got wrong, optional</label><textarea id="fAnswer" rows="3" placeholder="Paste one answer here. AI demo will show how feedback works."></textarea>
+<label><input type="checkbox" id="fConsent" style="width:auto"> I agree my answers can be used anonymously to improve this demo. I did not enter my real name or school.</label>
+<button class="btn" onclick="makeReport()">See my feedback plan</button>
+</div>
+<div class="card" id="resultBox" style="display:none"></div>
+</section>
+
+<section class="page" id="page-reports">
+<h1>My Reports</h1><p class="mut">Saved on this device only. Export to share with your teacher or parent.</p>
+<div class="btnrow"><button class="btn2" onclick="exportCSV()">Download all as CSV</button><button class="btn2" onclick="clearReports()">Clear all</button></div>
+<div id="reportList"></div>
+</section>
+
+<section class="page" id="page-plan">
+<h1>Study Plan</h1><p class="mut">Open your latest report to see your 7-day plan, or create a new one.</p>
+<div class="card" id="planBox"><p>No plan yet. Create your first feedback report.</p><button class="btn" onclick="go('feedback')">Create report</button></div>
+</section>
+
+<section class="page" id="page-parents">
+<h1>For Parents and Teachers</h1>
+<div class="grid2"><div class="card"><h2>Parents</h2><p class="mut">See exactly why your child lost marks, not just a score. Full report N2,000. Monthly in exam season N5,000.</p><ul style="padding-left:18px;line-height:1.8"><li>Top 3 mistakes in plain language</li><li>7-day fix plan</li><li>Retest to check progress</li></ul><button class="btn" onclick="go('feedback')">Try a free first report</button></div>
+<div class="card"><h2>Teachers and Schools</h2><p class="mut">See which topics the whole class failed. Tutor N3,000/month. Lesson centre N10,000/month. School N50,000 to N150,000 per term.</p><ul style="padding-left:18px;line-height:1.8"><li>Class topic breakdown</li><li>Common error patterns</li><li>What to reteach before WAEC / JAMB</li></ul><button class="btn" onclick="go('reports')">See demo class data</button></div></div>
+<div class="card"><h2>Share this app to collect real feedback</h2><p class="mut">Ask each person to create 1 report, then answer the 3 questions below in your WhatsApp or form. Do not ask for names.</p><p>1. Did the feedback show you a mistake you did not know about?<br>2. Is the 7-day plan clear enough to follow tomorrow?<br>3. Would you pay N2,000 for a full report for your next exam? Why?</p></div>
+</section>
+
+<section class="page" id="page-settings">
+<h1>Settings</h1>
+<div class="card"><div class="toggle"><div><b>Dark mode / Black mode</b><p class="mut">Saved on this device.</p></div><button class="switch" onclick="toggleTheme()" aria-label="Toggle dark mode"></button></div>
+<div class="toggle" style="margin-top:16px"><div><b>Your profile</b><p class="mut" id="profileInfo">Not signed in - using demo mode</p></div><button class="btn2" onclick="openAuth()">Sign up / Sign in</button></div></div>
+<div class="card"><h2>About and safety</h2><p class="mut">This is a study aid, not an official exam marker. It does not predict WAEC, JAMB, or university results. Data is stored only in this browser for the demo. For real research, export CSV and remove any names before you share it.</p></div>
+<div class="card"><h2>Data</h2><p class="mut" id="dataInfo"></p><div class="btnrow"><button class="btn2" onclick="exportCSV()">Download CSV</button><button class="btn2" onclick="clearReports()">Clear my data</button></div></div>
+</section>
+</div>
+
+<div class="modal" id="authModal"><div class="sheet"><button class="close" onclick="closeModal('authModal')">x</button><h2>Create account or Sign in</h2><p class="mut">Demo only. Nothing is sent to a server. Use a code like S01.</p><label>Code or name</label><input id="aName" placeholder="e.g. S01"><label>Email or WhatsApp (optional)</label><input id="aContact" placeholder="e.g. 080... or email"><label>Role</label><select id="aRole"><option>Student</option><option>Parent</option><option>Teacher / Tutor</option><option>School</option></select><label>Password</label><input id="aPass" type="password" placeholder="Any password for demo"><div class="btnrow"><button class="btn" onclick="saveAuth()">Continue</button><button class="btn2" onclick="closeModal('authModal')">Cancel</button></div></div></div>
+
+<div class="modal" id="msgModal"><div class="sheet"><button class="close" onclick="closeModal('msgModal')">x</button><h2 id="msgTitle">Done</h2><p id="msgText" style="margin-top:10px;line-height:1.6"></p><button class="btn" onclick="closeModal('msgModal')">OK, back to app</button></div></div>
+
+<script>
+let i=0;let timer=setInterval(()=>{i+=10;let b=document.getElementById('loadBar');if(b)b.style.width=i+'%';if(i>=100){clearInterval(timer);setTimeout(()=>{document.getElementById('splash').style.display='none'},200)}},90);
+const TOPICS={Mathematics:['Quadratic Equations','Simultaneous Equations','Trigonometry','Statistics','Number and Numeration'], 'English Language':['Comprehension','Lexis and Structure','Oral English','Essay Writing','Summary'],Physics:['Mechanics','Electricity','Optics','Waves','Heat'],Chemistry:['Stoichiometry','Acids and Bases','Organic Chemistry','Electrolysis','Periodic Table'],Biology:['Cell Biology','Genetics','Ecology','Human Physiology','Plant Biology'],Economics:['Demand and Supply','National Income','Money and Banking','Market Structures','Inflation'],Other:['Topic 1 - Weakest','Topic 2','Topic 3','Revision','Exam technique']};
+function setTopics(){let s=document.getElementById('fSubject').value;document.getElementById('topicNote').textContent='Topics for '+s+': '+(TOPICS[s]||TOPICS.Other).join(', ')}
+setTopics();
+function go(p){document.querySelectorAll('.page').forEach(e=>e.classList.remove('show'));document.getElementById('page-'+p).classList.add('show');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));window.scrollTo({top:0,behavior:'smooth'});if(p==='reports')renderReports();if(p==='plan')renderPlan()}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.page));
+function toggleTheme(){let h=document.documentElement;let dark=h.getAttribute('data-theme')==='dark';h.setAttribute('data-theme',dark?'light':'dark');localStorage.setItem('asfc_theme',dark?'light':'dark');document.getElementById('themeBtn').textContent='Dark mode: '+(dark?'Off':'On')}
+let savedTheme=localStorage.getItem('asfc_theme')||'light';document.documentElement.setAttribute('data-theme',savedTheme);document.getElementById('themeBtn').textContent='Dark mode: '+(savedTheme==='dark'?'On':'Off');
+function openAuth(){document.getElementById('authModal').classList.add('open')}function closeModal(id){document.getElementById(id).classList.remove('open')}
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open')}));
+function showMsg(t,txt){document.getElementById('msgTitle').textContent=t;document.getElementById('msgText').textContent=txt;document.getElementById('msgModal').classList.add('open')}
+function saveAuth(){let n=document.getElementById('aName').value.trim()||'S01';let r=document.getElementById('aRole').value;localStorage.setItem('asfc_user',JSON.stringify({name:n,role:r}));document.getElementById('profileInfo').textContent=n+' - '+r;closeModal('authModal');showMsg('Welcome, '+n,'Your account is saved on this device for the demo. Now create your first feedback report.')}
+function getReports(){try{return JSON.parse(localStorage.getItem('asfc_reports')||'[]')}catch(e){return[]}}function saveReports(r){localStorage.setItem('asfc_reports',JSON.stringify(r))}
+function makeReport(){let code=document.getElementById('fCode').value.trim()||'S01';let exam=document.getElementById('fExam').value;let subj=document.getElementById('fSubject').value;let score=parseInt(document.getElementById('fScore').value);if(isNaN(score)){showMsg('Score missing','Please enter your last score, for example 30.');return}let cause=document.getElementById('fCause').value;let ans=document.getElementById('fAnswer').value.trim();if(!document.getElementById('fConsent').checked){showMsg('Consent needed','Please tick the consent box. It says you did not enter your real name or school.');return}
+let topics=TOPICS[subj]||TOPICS.Other;let weak=topics[0],second=topics[1];
+let fix1=cause.includes('understand')?'Learn '+weak+' from basics with 5 worked examples slowly.':cause.includes('calculation')?'Slow down the last step. Check signs and units before you move on.':cause.includes('misread')?'Underline what the question asks before you solve.':cause.includes('time')?'Practise timed sets: 5 questions in 25 minutes, then review.':'Finish every question. Do not leave the last step blank.';
+let plan='Day 1-2: '+weak+', 45 min each. Day 3-4: '+second+'. Day 5: Misreading drill. Day 6: Mixed revision. Day 7: 5-question retest on '+weak+'.';
+let rec={code,exam,subject:subj,score,cause,answer:ans,weak,plan,fix:fix1,date:new Date().toISOString().slice(0,10)};
+let all=getReports();all.unshift(rec);saveReports(all);updateHome();
+let box=document.getElementById('resultBox');box.style.display='block';box.innerHTML='<span class="badge">YOUR PLAN - SAVED</span><h2 style="margin-top:10px">Starter plan for '+subj+' - Last score '+score+'</h2><p><b>Top fix:</b> '+fix1+'</p><p><b>Weakest topic:</b> '+weak+'</p><p>'+plan+'</p><p class="mut">This is a demo. In the full version, AI reads your real answers and builds this plan from your errors.</p><div class="btnrow"><button class="btn" onclick="go(\'reports\')">See my saved reports</button><button class="btn2" onclick="go(\'plan\')">See 7-day plan</button><button class="btn2" onclick="closeResult()">Close</button></div>';box.scrollIntoView({behavior:'smooth'});showMsg('Report saved','Your report for '+subj+' is saved on this device. You can view it in My Reports, download it as CSV, or share it.')}
+function closeResult(){document.getElementById('resultBox').style.display='none'}
+function renderReports(){let all=getReports();let el=document.getElementById('reportList');if(!all.length){el.innerHTML='<div class="card">No reports yet. Create your first report.</div>';return}el.innerHTML=all.map((r,idx)=>'<div class="card"><b>'+r.code+' - '+r.subject+' - '+r.exam+' - Score '+r.score+'</b><p class="mut">'+r.date+' | Cause: '+r.cause+'</p><p><b>Top fix:</b> '+r.fix+'</p><p>'+r.plan+'</p><div class="btnrow"><button class="btn2" onclick="go(\'plan\')">Open plan</button><button class="btn2" onclick="delReport('+idx+')">Delete</button></div></div>').join('')}
+function renderPlan(){let all=getReports();let el=document.getElementById('planBox');if(!all.length){el.innerHTML='<p>No plan yet.</p><button class="btn" onclick="go(\'feedback\')">Create report</button>';return}let r=all[0];el.innerHTML='<h2>'+r.subject+' - Score '+r.score+'</h2><p><b>Weakest topic:</b> '+r.weak+'</p><p><b>Top fix:</b> '+r.fix+'</p><p>'+r.plan+'</p><div class="btnrow"><button class="btn" onclick="go(\'reports\')">All reports</button><button class="btn2" onclick="go(\'feedback\')">New report</button></div>'}
+function delReport(idx){let all=getReports();all.splice(idx,1);saveReports(all);renderReports();updateHome()}
+function clearReports(){if(!confirm('Clear all reports on this device?'))return;localStorage.removeItem('asfc_reports');renderReports();renderPlan();updateHome()}
+function exportCSV(){let all=getReports();if(!all.length){showMsg('No data yet','Create one report first, then download CSV.');return}let csv='code,exam,subject,score,cause,weakest_topic,top_fix,plan,date\n'+all.map(r=>[r.code,r.exam,r.subject,r.score,'"'+r.cause.replace(/"/g,'')+'"',r.weak,'"'+r.fix.replace(/"/g,'')+'"', '"'+r.plan.replace(/"/g,'')+'"',r.date].join(',')).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='study-feedback-reports.csv';a.click();showMsg('CSV downloaded','Share the CSV with your teacher or parent. Remove any names before you share it outside your research.')}
+function showSample(){go('home');setTimeout(()=>document.getElementById('sample').scrollIntoView({behavior:'smooth'}),100)}
+function updateHome(){let all=getReports();document.getElementById('kTotal').textContent=all.length;document.getElementById('kAvg').textContent=all.length?Math.round(all.reduce((s,r)=>s+r.score,0)/all.length):'-';document.getElementById('dataInfo').textContent=all.length+' reports saved on this device. Last update: '+(all[0]?all[0].date:'-')}
+let u=localStorage.getItem('asfc_user');if(u){try{let p=JSON.parse(u);document.getElementById('profileInfo').textContent=p.name+' - '+p.role}catch(e){}}
+updateHome();
+</script></body></html>
