@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Study Feedback Coach</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="splash"><div style="font-size:52px;font-weight:900">A.</div><h2>AI Study Feedback Coach</h2><p>Know why you failed.</p><div class="loader"><div id="loadBar"></div></div></div>
+<header>
+<div class="logo">Study Feedback <span>Coach</span></div>
+<nav><button data-page="home" class="active">Home</button><button data-page="feedback">New Feedback</button><button data-page="reports">My Reports</button><button data-page="settings">Settings</button></nav>
+<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button class="btn2" onclick="toggleTheme()" id="themeBtn">Dark mode</button><button class="btn2" style="background:#111827;color:#fff" onclick="openSignIn()">Sign in</button><button style="background:#6C5CE7;color:#fff;border:0;padding:11px 16px;border-radius:99px;font-weight:800" onclick="openSignUp()">Sign up free</button></div>
+</header>
+<div class="wrap">
+<section class="page show" id="page-home">
+<div class="hero"><div><span class="badge">REAL AI VERSION - IDEATHON 2026</span><h1>Know <em>why</em> you failed, not just your score.</h1><p>For secondary and university students. Pick your department, pick your course, snap your result, paste your answer. Real AI reads it and tells you the real reason.</p><div class="btnrow"><button class="btn" onclick="go('feedback')">Get real AI feedback</button><button class="btn2" onclick="go('reports')">My reports</button></div><p class="small">Demo: Use code S01. Do not enter real name, school, or exam number.</p></div>
+<div class="card"><h3>University example - Real AI</h3><p class="mut">CPE 203 - Data Structures, Score 38 / 100</p><p><b>AI found:</b> You understood loops but failed recursion and Big-O in Q3 and Q5. You lost 18 marks on incomplete base cases.</p><button class="btn2" onclick="go('feedback')">Try with your course</button></div></div>
+<div class="grid3"><div class="card"><div style="font-size:26px;font-weight:900" id="kTotal">0</div><p class="mut">Reports on this device</p></div><div class="card"><div style="font-size:26px;font-weight:900" id="kAvg">-</div><p class="mut">Average score</p></div><div class="card"><div style="font-size:26px;font-weight:900">Real AI</div><p class="mut">Gemini reads your answer, not generic tips</p></div></div>
+<div class="card"><h2>Departments included</h2><div class="grid3"><div><b>Computer Engineering</b><p class="mut">CPE 201 to CPE 405 - Digital Logic, Architecture, Networks, AI, Embedded Systems</p></div><div><b>Software Engineering</b><p class="mut">SEN 201 to SEN 405 - Programming, Web, Mobile, Testing, Cloud, Machine Learning</p></div><div><b>Administration</b><p class="mut">ADM 201 to ADM 405 - Management, HR, Marketing, Finance, Strategic Management</p></div></div><p class="small mut" style="margin-top:10px">Plus General / Other for MTH, ENG, PHY, GST. You can also type any course if yours is not listed.</p></div>
+</section>
+<section class="page" id="page-feedback">
+<h1>New Feedback</h1><p class="mut">2 minutes. Choose your level, then tell AI what happened.</p>
+<div class="card"><label>Level</label><div class="seg"><button id="segSec" class="sel" onclick="setLevel('Secondary')">Secondary - WAEC / JAMB / NECO</button><button id="segUni" onclick="setLevel('University')">University</button></div>
+<label>Your code</label><input id="fCode" placeholder="e.g. S01">
+<div id="secFields"><label>Subject</label><select id="fSubject"><option>Mathematics</option><option>English Language</option><option>Physics</option><option>Chemistry</option><option>Biology</option><option>Economics</option><option>Other</option></select></div>
+<div id="uniFields" style="display:none">
+<label>Department / Programme</label><select id="fDept" onchange="updateCourses()"><option>Computer Engineering</option><option>Software Engineering</option><option>Administration</option><option>General / Other</option></select>
+<label>Pick your course</label><select id="fCoursePick" onchange="onCoursePick()"></select>
+<label>Course code - you can edit it</label><input id="fCourseCode" placeholder="e.g. CPE 203">
+<label>Course title - you can edit it</label><input id="fCourseTitle" placeholder="e.g. Data Structures">
+<label>Level / Year</label><select id="fYear"><option>100 Level</option><option>200 Level</option><option>300 Level</option><option>400 Level</option><option>500 Level</option><option>ND / HND</option></select>
+</div>
+<label>Last score (0-100)</label><input id="fScore" type="number" min="0" max="100" placeholder="e.g. 38">
+<label>What do you think went wrong?</label><select id="fCause"><option>I did not understand the topics</option><option>I made calculation / careless errors</option><option>I misread the questions</option><option>I ran out of time</option><option>Not sure</option></select>
+<label>Snap your result - optional, camera or gallery</label><input id="fImage" type="file" accept="image/*" capture="environment"><img id="imgPreview" style="display:none;width:100%;border-radius:12px;margin-top:10px">
+<label>Paste 1 answer you got wrong - this is what AI reads</label><textarea id="fAnswer" rows="4" placeholder="Paste the question + your answer. Example: Q: Define recursion. My answer: ..."></textarea>
+<label><input type="checkbox" id="fConsent" style="width:auto"> I agree this is anonymised. I did not enter real name or school.</label>
+<button class="btn" onclick="makeReport()">Get real AI feedback</button><p class="small mut" id="aiStatus">AI: If you add a Gemini key in Settings, you get real AI. If not, you get a smart demo so the app never breaks.</p></div>
+<div class="card" id="resultBox" style="display:none"></div></section>
+<section class="page" id="page-reports"><h1>My Reports</h1><p class="mut">Saved on this device.</p><div class="btnrow"><button class="btn2" onclick="exportCSV()">Download CSV</button><button class="btn2" onclick="clearReports()">Clear all</button></div><div id="reportList"></div></section>
+<section class="page" id="page-settings"><h1>Settings</h1>
+<div class="card"><h3>Appearance</h3><div style="display:flex;justify-content:space-between"><span>Dark / Black mode</span><button class="btn2" onclick="toggleTheme()">Toggle</button></div><p class="mut">Purple is now only an accent. Main colours are white, grey, and black for a calm, clean look.</p></div>
+<div class="card"><h3>Real AI - Already ON</h3><p class="mut">You do NOT need a key. No key for students, no key for parents, no key for teachers. Just use the app.</p><p><b>Real AI is ON for everyone.</b> The owner puts one key once in Netlify. Users never see it, never paste it.</p><p class="small mut">If you see SMART DEMO, it means the server key is not set yet. See README step 2.</p></div><div class="card"><h3>Account</h3><p class="mut" id="profileInfo">Not signed in - demo mode</p><button class="btn2" onclick="openSignUp()">Sign up - new account - now visible at top</button></div>
+<div class="card"><h3>Privacy</h3><p class="mut">Use codes like S01. No real names, schools, or exam numbers. Photos stay in your browser unless you add a key.</p></div></section></div>
+<div class="modal" id="authModal"><div class="sheet"><button class="close" onclick="closeModal('authModal')">x</button><div class="seg" style="margin-bottom:12px"><button id="tabUp" class="sel" onclick="switchAuthMode('up')">Sign up - New</button><button id="tabIn" onclick="switchAuthMode('in')">Sign in - Returning</button></div><h2 id="authTitle">Create your free account</h2><p class="mut" id="authHint">New here? Create a code like S01. It is saved on this device only.</p><p class="mut">Visible from every page now. Top right, always.</p><label>Code</label><input id="aName" placeholder="S01"><label>Email or WhatsApp (optional)</label><input id="aContact" placeholder="Email or WhatsApp"><label>Role</label><select id="aRole"><option>Student</option><option>Parent</option><option>Teacher</option></select><label>Password</label><input id="aPass" type="password" placeholder="Demo password"><button class="btn" id="authBtn" onclick="saveAuth()">Create account</button><p class="small mut" id="authSwitchText" style="margin-top:10px">Already have an account? <a href="#" onclick="switchAuthMode('in');return false">Sign in instead</a></p><button class="btn2" onclick="closeModal('authModal')">Cancel</button></div></div>
+<div class="modal" id="msgModal"><div class="sheet"><button class="close" onclick="closeModal('msgModal')">x</button><h2 id="msgTitle">Done</h2><p id="msgText" style="margin-top:10px"></p><button class="btn" onclick="closeModal('msgModal')">OK, back to app</button></div></div>
+<script src="app.js"></script>
+</body>
+</html>
