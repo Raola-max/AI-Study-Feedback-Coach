@@ -21,3 +21,10 @@ test-gemini.mjs
 Thumbs.db
 .vscode/
 .idea/
+
+# Local Python Flask testing files (added for local debugging)
+app.py
+__pycache__/
+*.py[cod]
+.venv/
+venv/
