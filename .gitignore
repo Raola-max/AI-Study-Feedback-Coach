@@ -1,0 +1,23 @@
+# Environment variables (NEVER commit your GEMINI_API_KEY)
+.env
+.env.local
+.env.*.local
+
+# Netlify local dev cache & build artifacts
+.netlify/
+
+# Node dependencies & logs
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Temporary local test scripts
+test-gemini.mjs
+*.tmp
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
