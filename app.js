@@ -244,7 +244,7 @@ function initFeedbackForm() {
     setLoading(true);
 
     try {
-      const response = await fetch('/.netlify/functions/feedback', {
+      const response = await fetch('/functions/api/feedback', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
