@@ -6,7 +6,9 @@ export async function handler(event) {
     };
   }
 
-  const apiKey = process.env.GEMINI_API_KEY;
+ const apiKey =
+    (typeof Netlify !== 'undefined' && Netlify.env ? Netlify.env.get('GEMINI_API_KEY') : null) ||
+    process.env.GEMINI_API_KEY;
   if (!apiKey) {
     return {
       statusCode: 500,
