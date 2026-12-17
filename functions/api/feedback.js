@@ -15,17 +15,123 @@ export async function onRequestPost(context) {
     }
 
     const body = await context.request.json();
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`;
+    const level = body.level || "Secondary";
+    const subject = body.subject || "General";
+    const courseCode = body.courseCode || "";
+    const courseTitle = body.courseTitle || "";
+    const score = Number(body.score ?? 0);
+    const targetScore = Number(body.targetScore ?? 75);
+    const answerText = (body.answerText || "").trim();
+    const imageBase64 = body.imageBase64 || null;
+    const imageMimeType = body.imageMimeType || "image/jpeg";
+
+    if (!answerText && !imageBase64) {
+      return new Response(
+        JSON.stringify({ error: "Please provide either pasted answers or a script image." }),
+        { status: 400, headers: { "Content-Type": "application/json", ...corsHeaders } }
+      );
+    }
+
+    const systemPrompt = `
+You are "AI Study Feedback Coach", an empathetic, encouraging academic study aid for Secondary and University students in Nigeria.
+IMPORTANT: You are an independent study aid. Do NOT claim to officially grade or represent WAEC, NECO, JAMB, or university senate exams.
+
+Analyze the student's submitted exam work and perform these 4 exact jobs:
+1. Error Classifier: Classify every mistake found into ONLY one of these four exact categories:
+  - "concept error"
+  - "calculation error"
+  - "misreading the question"
+  - "incomplete answer"
+2. Topic Mapper: Map the questions in the script to specific curriculum topics and estimate the student's percentage score (0-100) per topic.
+3. Feedback Generator: Write short, kind, specific, actionable feedback in plain, easy-to-understand English.
+4. Study Plan: Build a concrete 7-day study plan focused on the student's weakest topics so they can bridge the gap between their current score (${score}/100) and target score (${targetScore}/100).
+
+Return ONLY valid JSON matching this exact structure (no markdown fences):
+{
+  "overallEncouragement": "string",
+  "errors": [
+    {
+      "question": "string",
+      "category": "concept error | calculation error | misreading the question | incomplete answer",
+      "explanation": "string"
+    }
+  ],
+  "topics": [
+    {
+      "topic": "string",
+      "questions": "string",
+      "scorePercent": 0
+    }
+  ],
+  "feedback": [
+    {
+      "point": "string",
+      "message": "string"
+    }
+  ],
+  "studyPlan": [
+    {
+      "day": 1,
+      "focusTopic": "string",
+      "task": "string"
+    }
+  ]
+}
+`;
+
+    const scriptSection = answerText
+      ? `\nStudent Script / Answers:\n${answerText}`
+      : "\nStudent Script: See attached image of marked answer script.";
+
+    const userContext =
+      `Student Level: ${level}\n` +
+      `Subject/Discipline: ${subject}\n` +
+      `Course/Subject Code: ${courseCode}\n` +
+      `Course/Paper Title: ${courseTitle}\n` +
+      `Current Score: ${score}/100\n` +
+      `Target Score: ${targetScore}/100\n` +
+      `${scriptSection}`;
+
+    const parts = [{ text: `${systemPrompt}\n\n${userContext}` }];
+    if (imageBase64) {
+      parts.push({
+        inline_data: {
+          mime_type: imageMimeType,
+          data: imageBase64,
+        },
+      });
+    }
+
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${apiKey}`;
 
     const geminiResponse = await fetch(url, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(body),
+      body: JSON.stringify({
+        contents: [{ parts }],
+        generationConfig: {
+          temperature: 0.3,
+          responseMimeType: "application/json",
+        },
+      }),
     });
 
-    const data = await geminiResponse.text();
-    return new Response(data, {
-      status: geminiResponse.status,
+    const rawBody = await geminiResponse.text();
+    if (!geminiResponse.ok) {
+      return new Response(
+        JSON.stringify({ error: `Gemini API error (${geminiResponse.status}): ${rawBody}` }),
+        { status: geminiResponse.status, headers: { "Content-Type": "application/json", ...corsHeaders } }
+      );
+    }
+
+    const geminiJson = JSON.parse(rawBody);
+    const modelText =
+      geminiJson?.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
+    const cleanedJson = modelText.replace(/^```json\s*|\s*```$/g, "").trim();
+    const parsedResult = JSON.parse(cleanedJson);
+
+    return new Response(JSON.stringify(parsedResult), {
+      status: 200,
       headers: { "Content-Type": "application/json", ...corsHeaders },
     });
   } catch (err) {
