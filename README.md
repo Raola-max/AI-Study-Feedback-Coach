@@ -1,27 +1,58 @@
+**The AI Academy Nigeria (including this Ideathon stage) is sponsored by Meta, implemented by RAIN (Robotics and Artificial Intelligence Nigeria), and run in collaboration with 3MTT, NITDA/NCAIR, and FMCIDE (Federal Ministry of Communications, Innovation and Digital Economy).**
+
+**By Rizqah Olajide Adedokun**
+
 # AI Study Feedback Coach
 
-**Built by Rizqah Olajide Adedokun for The AI Academy Nigeria Ideathon.**
+An independent AI study aid built for **Secondary and University students in Nigeria** as an entry for **The AI Academy Nigeria Ideathon**. Students can paste their exam answers or snap/upload a photo of a marked script to get clear error breakdowns, topic-level score mapping, encouraging plain-English feedback, and a personalized 7-day study plan.
 
-An AI-powered study aid that helps Secondary and University students in Nigeria understand *why* they lost marks in an exam—not just their final score—while giving parents and tutors clear visibility into weak topics.
+**Live App:** https://ai-study-feedback-coach.pages.dev/
 
-> **Disclaimer:** AI Study Feedback Coach is an independent educational study aid. It does not mark, grade, or represent official WAEC, NECO, JAMB, or university examinations.
-
----
-
-## Core Features
-
-1. **Error Classifier:** Categorizes every mistake into *Concept Error*, *Calculation Error*, *Misreading the Question*, or *Incomplete Answer*.
-2. **Topic Mapper:** Breaks down performance by syllabus topic with visual mastery bars.
-3. **Feedback Generator:** Delivers kind, specific, plain-language coaching tips.
-4. **7-Day Study Plan:** Generates a daily recovery schedule targeting the weakest topics first.
-5. **Text & Photo Script Support:** Students can paste typed answers or snap a photo of their handwritten/marked script.
-6. **Zero-Friction Access:** Students never enter or manage API keys.
+> **Note:** AI Study Feedback Coach is an independent study aid and does not officially grade or represent WAEC, NECO, JAMB, or university senate examinations.
 
 ---
 
-## Running Locally in VS Code
+## Features
 
-### Option A: Full Local Test with Real Gemini AI (Recommended)
-1. Install Node.js (v18+) and the Netlify CLI:
-   ```bash
-   npm install -g netlify-cli
+- **Dual Input Modes:** Paste questions, student answers, and teacher corrections as text, or snap/upload a photo of a marked exam script.
+- **Error Classifier:** Categorizes every mistake into one of four actionable types:
+  - Concept error
+  - Calculation error
+  - Misreading the question
+  - Incomplete answer
+- **Topic Mapper:** Maps questions to curriculum topics with estimated percentage scores and visual progress bars.
+- **Encouraging Feedback Generator:** Delivers kind, specific, plain-English tips tailored to the student's work.
+- **7-Day Study Plan:** Builds a day-by-day plan focused on weakest topics to bridge the gap between the student's current score and target score.
+- **Onboarding & Theme Support:** Guided onboarding for role/level/target score plus Light/Dark mode toggle and sample script loader.
+
+---
+
+## Tech Stack
+
+- **Frontend:** HTML, CSS, Vanilla JavaScript (`index.html`, `style.css`, `app.js`)
+- **Cloud Hosting & Serverless API:** Cloudflare Pages + Pages Functions (`functions/api/feedback.js` → `/api/feedback`)
+- **Local Development Backend:** Python Flask (`app.py`)
+- **AI Model:** Google Gemini API (`gemini-3.5-flash-lite`)
+
+Acknowledgments & Sponsors
+Organizer: The AI Academy Nigeria (Ideathon)
+
+Sponsors & Partners: [Replace with the official sponsor names/links listed on your Ideathon flyer or portal]
+
+Technology: Google Gemini API & Cloudflare Pages
+
+License
+Built for The AI Academy Nigeria Ideathon by Raola-max.
+---
+
+## Project Structure
+
+```text
+AI-Study-Feedback-Coach/
+├── index.html
+├── style.css
+├── app.js
+├── app.py                  # Local Flask server for development/testing
+└── functions/
+    └── api/
+        └── feedback.js     # Cloudflare Pages Function (/api/feedback)
