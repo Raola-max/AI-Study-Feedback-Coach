@@ -219,7 +219,7 @@ h1, h2, h3, h4 {
   position: sticky;
   top: 0;
   z-index: 100;
-  --nav-bg: #0c2a70;
+  --nav-bg: #121929;
   --nav-text: #2b77c4;
   --nav-muted: #cbd5e1;
   --nav-accent: #38bdf8;
@@ -1021,5 +1021,80 @@ textarea:focus {
 
   .brand-tag {
     display: none;
+  }
+}
+
+/* 1. Increase navbar size on laptop and phone */
+.navbar .nav-inner {
+  min-height: 92px;
+  padding: 14px 0;
+}
+
+.navbar .brand-name {
+  font-size: clamp(1.25rem, 2vw, 1.55rem);
+}
+
+/* 2. Make "Sign In" clearly visible on the dark navbar */
+.navbar .auth-button-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.navbar .auth-button-group button,
+.navbar .auth-button-group a {
+  padding: 8px 16px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-radius: 8px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* First button (Sign In - outline/ghost style) */
+.navbar .auth-button-group button:first-child,
+.navbar .auth-button-group a:first-child {
+  color: #f8fafc !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+  border: 1.5px solid #cbd5e1 !important;
+}
+
+.navbar .auth-button-group button:first-child:hover,
+.navbar .auth-button-group a:first-child:hover {
+  background: rgba(255, 255, 255, 0.2) !important;
+  border-color: #ffffff !important;
+}
+
+/* Second button (Sign Up - primary highlight) */
+.navbar .auth-button-group button:last-child,
+.navbar .auth-button-group a:last-child {
+  color: #0f172a !important;
+  background: #38bdf8 !important;
+  border: 1.5px solid #38bdf8 !important;
+}
+
+.navbar .auth-button-group button:last-child:hover,
+.navbar .auth-button-group a:last-child:hover {
+  background: #7dd3fc !important;
+}
+
+/* 3. Keep Sign In / Sign Up compact on phones */
+@media (max-width: 768px) {
+  .navbar .nav-inner {
+    min-height: 76px;
+    padding: 12px 0;
+  }
+
+  .navbar .auth-button-group {
+    gap: 6px;
+  }
+
+  .navbar .auth-button-group button,
+  .navbar .auth-button-group a {
+    padding: 6px 11px !important;
+    font-size: 0.82rem !important;
+    min-height: 34px !important;
+    width: auto !important;
+    border-radius: 7px;
   }
 }
