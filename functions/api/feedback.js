@@ -1,3 +1,46 @@
+const MODELS = ["gemini-2.5-flash"];
+
+async function callGeminiWithRetry(apiKey, requestBody) {
+  let lastStatus = 500;
+  let lastErrorText = "";
+
+  for (const model of MODELS) {
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
+
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(requestBody),
+      });
+
+      const rawBody = await res.text();
+      if (res.ok) {
+        return rawBody;
+      }
+
+      lastStatus = res.status;
+      lastErrorText = rawBody;
+
+      // Only retry on temporary overload / rate-limit / server errors
+      const retryable = res.status === 503 || res.status === 429 || res.status >= 500;
+      if (!retryable) {
+        throw { status: res.status, message: `Gemini API error (${res.status}): ${rawBody}` };
+      }
+
+      // Wait briefly before retrying
+      await new Promise((resolve) => setTimeout(resolve, 600 * (attempt + 1)));
+    }
+  }
+
+  throw {
+    status: lastStatus === 429 ? 429 : 503,
+    message:
+      "The AI coach is temporarily busy due to high demand. Please wait a few seconds and try again.",
+    details: lastErrorText,
+  };
+}
+
 export async function onRequestPost(context) {
   const corsHeaders = {
     "Access-Control-Allow-Origin": "*",
@@ -102,28 +145,15 @@ Return ONLY valid JSON matching this exact structure (no markdown fences):
       });
     }
 
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${apiKey}`;
+    const requestBody = {
+      contents: [{ parts }],
+      generationConfig: {
+        temperature: 0.3,
+        responseMimeType: "application/json",
+      },
+    };
 
-    const geminiResponse = await fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        contents: [{ parts }],
-        generationConfig: {
-          temperature: 0.3,
-          responseMimeType: "application/json",
-        },
-      }),
-    });
-
-    const rawBody = await geminiResponse.text();
-    if (!geminiResponse.ok) {
-      return new Response(
-        JSON.stringify({ error: `Gemini API error (${geminiResponse.status}): ${rawBody}` }),
-        { status: geminiResponse.status, headers: { "Content-Type": "application/json", ...corsHeaders } }
-      );
-    }
-
+    const rawBody = await callGeminiWithRetry(apiKey, requestBody);
     const geminiJson = JSON.parse(rawBody);
     const modelText =
       geminiJson?.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
@@ -135,9 +165,11 @@ Return ONLY valid JSON matching this exact structure (no markdown fences):
       headers: { "Content-Type": "application/json", ...corsHeaders },
     });
   } catch (err) {
+    const status = err?.status || 500;
+    const message = err?.message || "Cloudflare function error";
     return new Response(
-      JSON.stringify({ error: err.message || "Cloudflare function error" }),
-      { status: 500, headers: { "Content-Type": "application/json", ...corsHeaders } }
+      JSON.stringify({ error: message }),
+      { status, headers: { "Content-Type": "application/json", ...corsHeaders } }
     );
   }
 }

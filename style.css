@@ -219,16 +219,32 @@ h1, h2, h3, h4 {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: var(--surface);
-  border-bottom: 1px solid var(--border);
+  --nav-bg: #0c2a70;
+  --nav-text: #2b77c4;
+  --nav-muted: #cbd5e1;
+  --nav-accent: #38bdf8;
+  --nav-border: rgba(148, 163, 184, 0.25);
+
+  background: var(--nav-bg);
+  color: var(--nav-text);
+  border-bottom: 2px solid var(--nav-accent);
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.16);
+}
+
+:root[data-theme="dark"] .navbar,
+.dark .navbar,
+body.dark-mode .navbar {
+  --nav-bg: #1e293b;
+  --nav-border: rgba(148, 163, 184, 0.35);
 }
 
 .nav-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 70px;
+  min-height: 78px;
   gap: 16px;
+  padding: 10px 0;
 }
 
 .brand {
@@ -236,46 +252,56 @@ h1, h2, h3, h4 {
   align-items: center;
   gap: 12px;
   text-decoration: none;
-  color: var(--text);
+  color: var(--nav-text);
 }
 
 .brand-text {
   display: flex;
   flex-direction: column;
+  gap: 2px;
 }
 
 .brand-name {
   font-family: 'Poppins', sans-serif;
   font-weight: 700;
-  font-size: 1.02rem;
+  font-size: clamp(1.18rem, 1.8vw, 1.45rem);
+  line-height: 1.15;
+  color: var(--nav-text);
 }
 
 .brand-tag {
-  font-size: 0.72rem;
-  color: var(--primary);
+  font-size: clamp(0.82rem, 1vw, 0.92rem);
+  color: var(--nav-accent);
   font-weight: 600;
+  line-height: 1.2;
 }
 
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 24px;
+  flex-wrap: wrap;
+  gap: 22px;
 }
 
 .nav-links a {
   text-decoration: none;
-  color: var(--text-muted);
-  font-weight: 500;
-  font-size: 0.92rem;
+  color: var(--nav-muted);
+  font-weight: 600;
+  font-size: clamp(0.98rem, 1.1vw, 1.06rem);
+  padding: 6px 2px;
 }
 
-.nav-links a:hover {
-  color: var(--primary);
+.nav-links a:hover,
+.nav-links a:focus-visible {
+  color: var(--nav-text);
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .nav-actions {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 10px;
 }
 
@@ -292,12 +318,30 @@ h1, h2, h3, h4 {
 }
 
 .user-badge {
-  background: var(--surface-alt);
-  border: 1px solid var(--border);
-  padding: 6px 12px;
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--nav-text);
+  border: 1px solid var(--nav-border);
+  padding: 7px 14px;
   border-radius: 999px;
-  font-size: 0.85rem;
+  font-size: 0.92rem;
   font-weight: 600;
+}
+
+@media (max-width: 768px) {
+  .nav-inner {
+    flex-wrap: wrap;
+    min-height: auto;
+    padding: 12px 0;
+    gap: 12px;
+  }
+
+  .nav-links {
+    order: 3;
+    width: 100%;
+    gap: 14px;
+    padding-top: 8px;
+    border-top: 1px solid var(--nav-border);
+  }
 }
 
 /* Study Aid Banner */
