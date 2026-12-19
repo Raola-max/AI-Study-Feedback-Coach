@@ -1,542 +1,123 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI Study Feedback Coach | Smart Exam Recovery for Nigerian Students</title>
-  <!-- Inline SVG Favicon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230284C7'/%3E%3Cpath d='M32 14L10 25l22 11 18-9v13h4V25L32 14zm-12 18v9c0 5 5.4 9 12 9s12-4 12-9v-9l-12 6-12-6z' fill='%23FFFFFF'/%3E%3C/svg%3E" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet" />
+  <title>AI Study Feedback Coach — Home</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-
-  <!-- Splash Screen -->
-  <div id="splash-screen" class="splash-screen" aria-hidden="true">
-    <div class="splash-content">
-      <div class="splash-logo">
-        <svg viewBox="0 0 64 64" width="64" height="64">
-          <rect width="64" height="64" rx="16" fill="#0284C7" />
-          <path d="M32 14L10 25l22 11 18-9v13h4V25L32 14zm-12 18v9c0 5 5.4 9 12 9s12-4 12-9v-9l-12 6-12-6z" fill="#FFFFFF" />
-        </svg>
-      </div>
-      <h1>AI Study Feedback Coach</h1>
-      <p>Diagnosing why you missed marks—so you never miss them twice.</p>
-      <div class="splash-loader"><span></span></div>
-    </div>
-  </div>
-
-  <!-- Onboarding Modal -->
-  <div id="onboarding-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="onboarding-title">
-    <div class="modal-card onboarding-card">
-      <div class="onboarding-progress">
-        <span class="step-dot active" data-step="1"></span>
-        <span class="step-dot" data-step="2"></span>
-        <span class="step-dot" data-step="3"></span>
-      </div>
-
-      <!-- Step 1 -->
-      <div class="onboarding-step" id="ob-step-1">
-        <span class="badge">Step 1 of 3</span>
-        <h2 id="onboarding-title">Who is using the coach today?</h2>
-        <p class="muted">We tailor feedback and study plans to your role.</p>
-        <div class="option-grid">
-          <button type="button" class="option-tile selected" data-role="Student">
-            <strong>Student</strong>
-            <span>Secondary or University student improving exam scores</span>
-          </button>
-          <button type="button" class="option-tile" data-role="Parent">
-            <strong>Parent / Guardian</strong>
-            <span>Tracking lesson progress and identifying weak topics</span>
-          </button>
-          <button type="button" class="option-tile" data-role="Teacher">
-            <strong>Teacher / Tutor</strong>
-            <span>Giving faster, structured feedback on practice scripts</span>
-          </button>
-        </div>
-        <div class="modal-actions end">
-          <button type="button" class="btn btn-primary" onclick="nextOnboardingStep(2)">Continue</button>
-        </div>
-      </div>
-
-      <!-- Step 2 -->
-      <div class="onboarding-step hidden" id="ob-step-2">
-        <span class="badge">Step 2 of 3</span>
-        <h2>What is your current level?</h2>
-        <p class="muted">Select the academic track you are preparing for.</p>
-        <div class="option-grid two-col">
-          <button type="button" class="option-tile selected" data-level="Secondary">
-            <strong>Secondary School</strong>
-            <span>JSS1–SS3 practice tests, mock exams, &amp; personal study</span>
-          </button>
-          <button type="button" class="option-tile" data-level="University">
-            <strong>University / Polytechnic</strong>
-            <span>100L–500L semester courses, quizzes, &amp; past questions</span>
-          </button>
-        </div>
-        <div class="modal-actions space-between">
-          <button type="button" class="btn btn-ghost" onclick="nextOnboardingStep(1)">Back</button>
-          <button type="button" class="btn btn-primary" onclick="nextOnboardingStep(3)">Continue</button>
-        </div>
-      </div>
-
-      <!-- Step 3 -->
-      <div class="onboarding-step hidden" id="ob-step-3">
-        <span class="badge">Step 3 of 3</span>
-        <h2>Set your target score &amp; daily study time</h2>
-        <p class="muted">This helps your AI Coach build a realistic 7-day recovery plan.</p>
-        <div class="form-group">
-          <label for="ob-target-score">Target Exam Score (out of 100)</label>
-          <input type="number" id="ob-target-score" min="40" max="100" value="75" />
-        </div>
-        <div class="form-group">
-          <label for="ob-study-hours">Daily Study Commitment</label>
-          <select id="ob-study-hours">
-            <option value="45 mins">45 minutes / day</option>
-            <option value="1 hour" selected>1 hour / day</option>
-            <option value="2 hours">2 hours / day</option>
-          </select>
-        </div>
-        <div class="modal-actions space-between">
-          <button type="button" class="btn btn-ghost" onclick="nextOnboardingStep(2)">Back</button>
-          <button type="button" class="btn btn-primary" onclick="completeOnboarding()">Start Coaching</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Sign In Modal -->
-  <div id="signin-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="signin-heading">
-    <div class="modal-card auth-card">
-      <div class="modal-header">
-        <h2 id="signin-heading">Sign In</h2>
-        <button type="button" class="icon-close" onclick="closeModal('signin-modal')" aria-label="Close">&times;</button>
-      </div>
-      <p class="muted">Welcome back. Access your saved error reports and 7-day study plans.</p>
-      <form id="signin-form">
-        <div class="form-group">
-          <label for="signin-email">Email Address</label>
-          <input type="email" id="signin-email" required placeholder="student@example.ng" />
-        </div>
-        <div class="form-group">
-          <label for="signin-password">Password</label>
-          <input type="password" id="signin-password" required placeholder="••••••••" />
-        </div>
-        <button type="submit" class="btn btn-primary full-width">Sign In to Account</button>
-      </form>
-      <p class="auth-switch">Don't have an account yet? <button type="button" class="link-btn" onclick="switchAuthModal('signin-modal', 'signup-modal')">Create free account</button></p>
-    </div>
-  </div>
-
-  <!-- Sign Up Modal -->
-  <div id="signup-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="signup-heading">
-    <div class="modal-card auth-card">
-      <div class="modal-header">
-        <h2 id="signup-heading">Create Free Account</h2>
-        <button type="button" class="icon-close" onclick="closeModal('signup-modal')" aria-label="Close">&times;</button>
-      </div>
-      <p class="muted">Free forever for Nigerian students. No API keys or credit card required.</p>
-      <form id="signup-form">
-        <div class="form-group">
-          <label for="signup-name">Full Name</label>
-          <input type="text" id="signup-name" required placeholder="e.g. Chinedu Okafor" />
-        </div>
-        <div class="form-group">
-          <label for="signup-role">I am a...</label>
-          <select id="signup-role">
-            <option value="Student">Student (Free Tier)</option>
-            <option value="Parent">Parent / Guardian</option>
-            <option value="Teacher">Teacher / School Admin</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label for="signup-email">Email Address</label>
-          <input type="email" id="signup-email" required placeholder="you@example.ng" />
-        </div>
-        <div class="form-group">
-          <label for="signup-password">Create Password</label>
-          <input type="password" id="signup-password" required minlength="6" placeholder="Minimum 6 characters" />
-        </div>
-        <button type="submit" class="btn btn-primary full-width">Sign Up Free</button>
-      </form>
-      <p class="auth-switch">Already registered? <button type="button" class="link-btn" onclick="switchAuthModal('signup-modal', 'signin-modal')">Sign in here</button></p>
-    </div>
-  </div>
-
-  <!-- Top Navigation -->
   <header class="navbar">
     <div class="container nav-inner">
-      <a href="#" class="brand">
-        <svg viewBox="0 0 64 64" width="32" height="32">
-          <rect width="64" height="64" rx="14" fill="#0284C7" />
-          <path d="M32 14L10 25l22 11 18-9v13h4V25L32 14zm-12 18v9c0 5 5.4 9 12 9s12-4 12-9v-9l-12 6-12-6z" fill="#FFFFFF" />
-        </svg>
-        <div class="brand-text">
+      <a href="index.html" class="brand">
+        <span class="brand-icon" aria-hidden="true">🎓</span>
+        <span class="brand-text">
           <span class="brand-name">AI Study Feedback Coach</span>
-          <span class="brand-tag">Independent Study Aid</span>
-        </div>
+          <span class="brand-sub">Smart Exam Recovery for Nigerian Students</span>
+        </span>
       </a>
-
-      <nav class="nav-links" aria-label="Primary">
-        <a href="#coach-workspace">Analyzer</a>
-        <a href="#how-it-works">How It Works</a>
-        <a href="#pricing">Pricing (₦)</a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html" class="active">Home</a>
+        <a href="analyze.html">Analyze Script</a>
+        <a href="report.html">Report</a>
+        <a href="plans.html">Plans & Guide</a>
       </nav>
-
-      <div class="nav-actions">
-        <button type="button" id="theme-toggle" class="btn btn-icon" aria-label="Toggle dark mode" title="Switch Light / Black Mode">
-          <span id="theme-icon">🌙</span>
-        </button>
-
-        <div id="guest-auth-buttons" class="auth-button-group">
-          <button type="button" class="btn btn-outline" onclick="openModal('signin-modal')">Sign In</button>
-          <button type="button" class="btn btn-primary" onclick="openModal('signup-modal')">Sign Up</button>
-        </div>
-
-        <div id="user-profile-bar" class="user-bar hidden">
-          <span id="user-greeting" class="user-badge">Hi, Student</span>
-          <button type="button" class="btn btn-ghost btn-sm" onclick="signOutUser()">Sign Out</button>
-        </div>
+      <div class="auth-button-group">
+        <button type="button" class="btn-nav-signin" data-auth="signin">Sign In</button>
+        <button type="button" class="btn-nav-signup" data-auth="signup">Sign Up</button>
       </div>
     </div>
   </header>
 
-  <!-- Study Aid Disclaimer Banner -->
-  <div class="disclaimer-bar">
-    <div class="container">
-      <strong>Study Aid Notice:</strong> This tool is an independent learning and practice assistant. It does not mark, grade, or represent official WAEC, NECO, JAMB, or university senate examinations.
-    </div>
-  </div>
-
-  <main>
-    <!-- Hero Section -->
+  <main class="container page-main">
     <section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <span class="pill">Built for Nigerian Secondary &amp; University Students</span>
-          <h1>Find out <em>why</em> you lost marks—not just your score.</h1>
-          <p>Paste your practice answers or snap a photo of your marked script. Our AI classifies every mistake, maps weak topics, gives kind plain-language coaching, and builds a 7-day recovery plan.</p>
-          <div class="hero-cta">
-            <a href="#coach-workspace" class="btn btn-primary btn-lg">Analyze My Script Now</a>
-            <button type="button" class="btn btn-outline btn-lg" onclick="loadSampleScript()">Try Sample Script</button>
-          </div>
-          <div class="hero-meta">
-            <span>✓ 100% Free for Students</span>
-            <span>✓ Works with Text or Script Photos</span>
-          </div>
-        </div>
-        <div class="hero-preview card">
-          <div class="preview-header">
-            <span class="dot red"></span><span class="dot amber"></span><span class="dot green"></span>
-            <span class="preview-title">Sample Diagnostic Output</span>
-          </div>
-          <div class="preview-body">
-            <div class="mini-stat-row">
-              <div class="mini-stat">
-                <span class="label">Score</span>
-                <strong>46 / 100</strong>
-              </div>
-              <div class="mini-stat">
-                <span class="label">Top Error Type</span>
-                <strong class="text-warn">Misreading Question</strong>
-              </div>
-            </div>
-            <div class="mini-feedback">
-              <p><strong>Coach Note:</strong> "You knew the quadratic formula well, but in Q3 you solved for <em>x</em> instead of finding the perimeter. Let's fix that habit over the next 7 days!"</p>
-            </div>
-            <div class="mini-topics">
-              <div class="topic-bar"><span>Algebraic Equations</span><span>80%</span></div>
-              <div class="progress-track"><div class="progress-fill good" style="width: 80%"></div></div>
-              <div class="topic-bar"><span>Word Problems &amp; Mensuration</span><span>30%</span></div>
-              <div class="progress-track"><div class="progress-fill weak" style="width: 30%"></div></div>
-            </div>
-          </div>
-        </div>
+      <span class="eyebrow">Built for Nigerian Secondary &amp; University Students</span>
+      <h1>Turn Exam Mistakes Into Your 7-Day Recovery Plan</h1>
+      <p class="hero-copy">
+        Paste your questions and answers or upload a clear photo of your marked script.
+        Get real-time AI error classification, topic mapping, a day-by-day study plan,
+        and targeted practice questions with worked solutions.
+      </p>
+      <div class="hero-actions">
+        <a href="analyze.html" class="btn btn-primary">Analyze My Script →</a>
+        <a href="plans.html" class="btn btn-secondary">View Plans &amp; Guide</a>
+      </div>
+      <p class="hero-meta">Real-time AI analysis • Zero mock data • Independent study aid</p>
+    </section>
+
+    <section class="section">
+      <h2>How It Works</h2>
+      <div class="grid-4">
+        <article class="card">
+          <h3>🎯 Error Classifier</h3>
+          <p>Groups every mistake into concept errors, calculation errors, misreading the question, or incomplete answers.</p>
+        </article>
+        <article class="card">
+          <h3>📈 Topic Mapper</h3>
+          <p>Highlights which syllabus topics are costing you the most marks against your target score.</p>
+        </article>
+        <article class="card">
+          <h3>💡 Actionable Feedback</h3>
+          <p>Plain-English coaching focused on fixing exam habits, not just telling you what to read.</p>
+        </article>
+        <article class="card">
+          <h3>📅 7-Day Plan + Drills</h3>
+          <p>A day-by-day recovery schedule followed immediately by targeted practice questions, hints, and solutions.</p>
+        </article>
       </div>
     </section>
 
-    <!-- Main Coach Workspace -->
-    <section id="coach-workspace" class="workspace-section">
-      <div class="container">
-        <div class="section-head">
-          <h2>Exam Script Diagnostic Workspace</h2>
-          <p>Fill in your exam details below. Real AI analysis is enabled automatically for all users.</p>
-        </div>
-
-        <div class="workspace-grid">
-          <!-- Input Form Card -->
-          <form id="feedback-form" class="card form-card">
-            <h3>1. Exam &amp; Course Details</h3>
-
-            <div class="form-row two-col">
-              <div class="form-group">
-                <label for="academic-level">Academic Level</label>
-                <select id="academic-level" required>
-                  <option value="Secondary">Secondary School (JSS / SSS)</option>
-                  <option value="University">University / Polytechnic</option>
-                </select>
-              </div>
-
-              <div class="form-group">
-                <label for="subject-select">Subject / Discipline</label>
-                <select id="subject-select" required>
-                  <option value="Mathematics">Mathematics</option>
-                  <option value="English Language">English Language</option>
-                  <option value="Physics">Physics</option>
-                  <option value="Chemistry">Chemistry</option>
-                  <option value="Biology">Biology</option>
-                  <option value="Economics">Economics</option>
-                  <option value="Computer Science">Computer Science</option>
-                  <option value="Engineering">Engineering</option>
-                  <option value="Accounting & Finance">Accounting &amp; Finance</option>
-                  <option value="Other">Other Subject / Course</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="form-row two-col">
-              <div class="form-group">
-                <label for="course-code">Course / Subject Code</label>
-                <input type="text" id="course-code" placeholder="e.g. MTH 101 or SS2-MATH" required />
-              </div>
-
-              <div class="form-group">
-                <label for="course-title">Course / Paper Title</label>
-                <input type="text" id="course-title" placeholder="e.g. Elementary Algebra & Trigonometry" required />
-              </div>
-            </div>
-
-            <div class="form-row two-col">
-              <div class="form-group">
-                <label for="student-score">Your Score (out of 100)</label>
-                <input type="number" id="student-score" min="0" max="100" placeholder="e.g. 48" required />
-              </div>
-
-              <div class="form-group">
-                <label for="target-score">Your Target Score (out of 100)</label>
-                <input type="number" id="target-score" min="1" max="100" value="75" required />
-              </div>
-            </div>
-
-            <h3>2. Your Answer or Marked Script Photo</h3>
-
-            <div class="input-tabs" role="tablist">
-              <button type="button" class="tab-btn active" id="tab-text" onclick="switchInputMode('text')">Paste Text Answer</button>
-              <button type="button" class="tab-btn" id="tab-image" onclick="switchInputMode('image')">Snap / Upload Photo</button>
-            </div>
-
-            <div id="text-input-panel" class="form-group">
-              <label for="student-answer">Paste the questions, your answers, and any teacher corrections</label>
-              <textarea id="student-answer" rows="7" placeholder="Example:&#10;Q1: Solve 2x + 6 = 14. My answer: 2x = 20, x = 10 (Marked wrong).&#10;Q2: Define osmosis. My answer: Movement of water molecules... (Marked correct)."></textarea>
-            </div>
-
-            <div id="image-input-panel" class="form-group hidden">
-              <label for="script-photo">Snap or upload a clear photo of your answer sheet or marked script</label>
-              <div class="upload-box" id="upload-dropzone">
-                <input type="file" id="script-photo" accept="image/*" capture="environment" />
-                <p><strong>Tap to take a photo</strong> or choose an image (JPG, PNG, WEBP)</p>
-                <span class="muted">Ensure handwriting and red-pen markings are visible.</span>
-              </div>
-              <div id="image-preview-wrap" class="image-preview-wrap hidden">
-                <img id="image-preview" alt="Uploaded exam script preview" />
-                <button type="button" class="btn btn-ghost btn-sm" onclick="clearUploadedImage()">Remove Photo</button>
-              </div>
-            </div>
-
-            <div id="form-error" class="alert-error hidden" role="alert"></div>
-
-            <button type="submit" id="analyze-btn" class="btn btn-primary full-width btn-lg">
-              Analyze My Errors &amp; Build 7-Day Plan
-            </button>
-          </form>
-
-          <!-- Output Results Card -->
-          <div class="results-column">
-            <div id="results-placeholder" class="card empty-state">
-              <div class="empty-icon">📋</div>
-              <h3>Your AI Coaching Report Will Appear Here</h3>
-              <p class="muted">Enter your exam details and paste your script or upload a photo on the left. Our AI performs 4 specialized tasks:</p>
-              <ul class="checklist">
-                <li><strong>1. Error Classifier:</strong> Identifies Concept, Calculation, Misreading, or Incomplete errors.</li>
-                <li><strong>2. Topic Mapper:</strong> Breaks down your performance topic by topic.</li>
-                <li><strong>3. Feedback Generator:</strong> Explains mistakes kindly in plain English.</li>
-                <li><strong>4. 7-Day Study Plan:</strong> Targets your weakest topics first.</li>
-              </ul>
-            </div>
-
-            <div id="loading-state" class="card loading-state hidden">
-              <div class="spinner"></div>
-              <h3>Analyzing your script...</h3>
-              <p class="muted">Classifying errors, mapping curriculum topics, and building your 7-day study schedule.</p>
-            </div>
-
-            <div id="results-container" class="results-stack hidden">
-              <!-- Summary Banner -->
-              <div class="card result-summary-card">
-                <div class="summary-top">
-                  <div>
-                    <span class="badge" id="res-course-badge">MTH 101</span>
-                    <h3 id="res-course-title">Diagnostic Feedback Report</h3>
-                  </div>
-                  <div class="score-pill">
-                    <span id="res-score">48</span>/100
-                  </div>
-                </div>
-                <p id="res-overall-encouragement" class="coach-quote"></p>
-              </div>
-
-              <!-- Job 1: Error Classifier -->
-              <div class="card">
-                <div class="card-section-title">
-                  <span class="step-num">1</span>
-                  <h4>Error Classifier</h4>
-                </div>
-                <div id="error-summary-pills" class="pill-row"></div>
-                <div id="error-list" class="error-list"></div>
-              </div>
-
-              <!-- Job 2: Topic Mapper -->
-              <div class="card">
-                <div class="card-section-title">
-                  <span class="step-num">2</span>
-                  <h4>Topic Mapper &amp; Score Breakdown</h4>
-                </div>
-                <div id="topic-list" class="topic-list"></div>
-              </div>
-
-              <!-- Job 3: Feedback Generator -->
-              <div class="card">
-                <div class="card-section-title">
-                  <span class="step-num">3</span>
-                  <h4>Plain-Language Coach Feedback</h4>
-                </div>
-                <div id="feedback-list" class="feedback-list"></div>
-              </div>
-
-              <!-- Job 4: 7-Day Study Plan -->
-              <div class="card">
-                <div class="card-section-title">
-                  <span class="step-num">4</span>
-                  <h4>Personalized 7-Day Recovery Study Plan</h4>
-                </div>
-                <div id="study-plan-list" class="study-plan-grid"></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- How It Works Section -->
-    <section id="how-it-works" class="info-section">
-      <div class="container">
-        <div class="section-head">
-          <h2>Built for Students, Parents, and Tutors</h2>
-          <p>Closing the gap between receiving a low score and knowing how to fix it.</p>
-        </div>
-        <div class="three-col-grid">
-          <div class="card feature-card">
-            <h4>For Students</h4>
-            <p>Stop guessing why you failed a test. See whether you lost marks to simple calculation slips or missing core concepts, and follow a bite-sized 7-day plan.</p>
-          </div>
-          <div class="card feature-card">
-            <h4>For Parents</h4>
-            <p>Understand exactly which topics your child struggles with before paying for extra home lessons—so tutors focus only on weak areas.</p>
-          </div>
-          <div class="card feature-card">
-            <h4>For Teachers &amp; Tutors</h4>
-            <p>Turn raw practice test scores into structured diagnostic reports and individualized homework plans in seconds.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Pricing Section in Naira -->
-    <section id="pricing" class="pricing-section">
-      <div class="container">
-        <div class="section-head">
-          <h2>Simple, Transparent Pricing in Naira (₦)</h2>
-          <p>Students always learn free. Parents and schools power our mission.</p>
-        </div>
-
-        <div class="three-col-grid pricing-grid">
-          <div class="card pricing-card">
-            <span class="badge">Students</span>
-            <h3>Student Free</h3>
-            <div class="price">₦0 <span>/ forever</span></div>
-            <p class="muted">For secondary and university students studying independently.</p>
-            <ul class="price-features">
-              <li>✓ Unlimited text script diagnostics</li>
-              <li>✓ Photo script uploads (up to 5/week)</li>
-              <li>✓ 4-Engine AI Error &amp; Topic Analysis</li>
-              <li>✓ Personalized 7-Day Study Plan</li>
-            </ul>
-            <a href="#coach-workspace" class="btn btn-outline full-width">Start Free Now</a>
-          </div>
-
-          <div class="card pricing-card featured">
-            <span class="badge badge-accent">Most Popular for Families</span>
-            <h3>Parent &amp; Home Tutor</h3>
-            <div class="price">₦2,500 <span>/ month</span></div>
-            <p class="muted">For parents tracking up to 3 children and coordinating lesson tutors.</p>
-            <ul class="price-features">
-              <li>✓ Unlimited photo &amp; text script scans</li>
-              <li>✓ Weekly parent progress summaries</li>
-              <li>✓ Multi-child dashboard (up to 3 profiles)</li>
-              <li>✓ Shareable tutor focus briefs</li>
-            </ul>
-            <button type="button" class="btn btn-primary full-width" onclick="openModal('signup-modal')">Choose Parent Plan</button>
-          </div>
-
-          <div class="card pricing-card">
-            <span class="badge">Institutions</span>
-            <h3>School &amp; Tutorial Center</h3>
-            <div class="price">₦25,000 <span>/ term</span></div>
-            <p class="muted">For secondary schools, lesson centers, and university study groups.</p>
-            <ul class="price-features">
-              <li>✓ Up to 150 student seats per term</li>
-              <li>✓ Class-wide weak topic heatmaps</li>
-              <li>✓ Bulk script photo diagnostics</li>
-              <li>✓ Dedicated onboarding support</li>
-            </ul>
-            <button type="button" class="btn btn-outline full-width" onclick="openModal('signup-modal')">Register School</button>
-          </div>
-        </div>
-      </div>
-    </section>
+    <div class="disclaimer-banner" role="note">
+      <strong>Independent Study Aid:</strong> AI Study Feedback Coach is an independent study tool.
+      It does not officially grade, represent, or affiliate with WAEC, NECO, JAMB, or university senate examinations.
+    </div>
   </main>
 
-  <!-- Footer -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-top">
+  <footer class="site-footer" aria-label="Site footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
         <div class="footer-brand">
-          <strong>AI Study Feedback Coach</strong>
-          <p>Built by <strong>Rizqah Olajide Adedokun</strong> for <strong>The AI Academy Nigeria Ideathon</strong>.</p>
-          <p class="small-disclaimer">Disclaimer: Independent educational study aid. Not affiliated with or endorsed by WAEC, NECO, or JAMB.</p>
-        </div>
-
-        <div class="sponsors-block">
-          <span class="sponsors-label">The AI Academy Nigeria Ideathon Sponsors &amp; Partners</span>
-          <div class="sponsors-list">
-            <span class="sponsor-chip">The AI Academy Nigeria</span>
-            <span class="sponsor-chip">Google</span>
-            <span class="sponsor-chip">Google Cloud</span>
-            <span class="sponsor-chip">NITDA</span>
-            <span class="sponsor-chip">NCAIR</span>
-            <span class="sponsor-chip">Federal Ministry of Communications, Innovation &amp; Digital Economy</span>
-            <span class="sponsor-chip">Data Science Nigeria (DSN)</span>
+          <span class="footer-badge" aria-hidden="true">🎓</span>
+          <div>
+            <strong>AI Study Feedback Coach</strong>
+            <p class="footer-muted">Real-time exam recovery with zero mock data.</p>
           </div>
         </div>
+        <p class="footer-credit">Built by <strong>Rizqah Olajide Adedokun</strong></p>
       </div>
-      <div class="footer-bottom">
-        <span>&copy; 2026 AI Study Feedback Coach &bull; Created by Rizqah Olajide Adedokun</span>
-        
+
+      <div class="footer-col">
+        <h3 class="footer-heading">Pages</h3>
+        <ul class="footer-nav">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="analyze.html">Analyze Script</a></li>
+          <li><a href="report.html">Report</a></li>
+          <li><a href="plans.html">Plans &amp; Guide</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading">Program &amp; Sponsors</h3>
+        <div class="sponsor-pills" aria-label="Organizers and sponsors">
+          <span class="sponsor-pill">The AI Academy Nigeria</span>
+          <span class="sponsor-pill">Meta</span>
+          <span class="sponsor-pill">RAIN</span>
+          <span class="sponsor-pill">3MTT</span>
+          <span class="sponsor-pill">NITDA / NCAIR</span>
+          <span class="sponsor-pill">FMCIDE</span>
+        </div>
       </div>
     </div>
-  </footer>
+
+    <div class="footer-bottom">
+      <p class="footer-note">
+        Independent study aid — does not officially grade, represent, or affiliate with WAEC, NECO, JAMB, or university senate examinations.
+      </p>
+      <p class="footer-copy">© 2026 Rizqah Olajide Adedokun · AI Study Feedback Coach</p>
+    </div>
+  </div>
+</footer>
 
   <script src="app.js"></script>
 </body>

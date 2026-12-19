@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diagnostic Report — AI Study Feedback Coach</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-icon" aria-hidden="true">🎓</span>
+        <span class="brand-text">
+          <span class="brand-name">AI Study Feedback Coach</span>
+          <span class="brand-sub">Smart Exam Recovery for Nigerian Students</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="analyze.html">Analyze Script</a>
+        <a href="report.html" class="active">Report</a>
+        <a href="plans.html">Plans & Guide</a>
+      </nav>
+      <div class="auth-button-group">
+        <button type="button" class="btn-nav-signin" data-auth="signin">Sign In</button>
+        <button type="button" class="btn-nav-signup" data-auth="signup">Sign Up</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container page-main">
+    <div id="noReportState" class="card empty-state hidden">
+      <h1>No Live Report Yet</h1>
+      <p>Submit a real exam script (text or photo) to generate your diagnostic report and practice questions.</p>
+      <a href="analyze.html" class="btn btn-primary">Go to Analyze Script →</a>
+    </div>
+
+    <div id="reportContent" class="hidden">
+      <section class="report-header card">
+        <div>
+          <span id="reportMetaBadge" class="eyebrow"></span>
+          <h1 id="reportTitle">Your Exam Recovery Report</h1>
+          <p id="reportEncouragement" class="hero-copy"></p>
+        </div>
+        <div class="score-pill" id="reportScorePill"></div>
+      </section>
+
+      <div class="report-grid">
+        <section class="card">
+          <h2>🎯 Error Classifier</h2>
+          <div id="errorsList"></div>
+        </section>
+
+        <section class="card">
+          <h2>📈 Topic Mapper</h2>
+          <div id="topicsList"></div>
+        </section>
+
+        <section class="card">
+          <h2>💡 Actionable Feedback</h2>
+          <div id="feedbackList"></div>
+        </section>
+
+        <section class="card">
+          <h2>📅 7-Day Study Plan</h2>
+          <div id="studyPlanList"></div>
+        </section>
+      </div>
+
+      <section class="card section">
+        <h2>✍️ Targeted Practice Questions</h2>
+        <p class="muted-note">
+          Generated live from your weakest topics and error types. Try each question first before opening the hint or worked solution.
+        </p>
+        <div id="practiceQuestionsList"></div>
+      </section>
+
+      <div class="report-actions">
+        <a href="analyze.html" class="btn btn-primary">Analyze Another Script →</a>
+        <a href="plans.html" class="btn btn-secondary">View Plans &amp; Guide</a>
+      </div>
+
+      <div class="disclaimer-banner" role="note">
+        <strong>Independent Study Aid:</strong> This report is generated for study practice only and does not officially grade, represent, or affiliate with WAEC, NECO, JAMB, or university senate examinations.
+      </div>
+    </div>
+  </main>
+
+<footer class="site-footer" aria-label="Site footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div class="footer-brand">
+          <span class="footer-badge" aria-hidden="true">🎓</span>
+          <div>
+            <strong>AI Study Feedback Coach</strong>
+            <p class="footer-muted">Real-time exam recovery with zero mock data.</p>
+          </div>
+        </div>
+        <p class="footer-credit">Built by <strong>Rizqah Olajide Adedokun</strong></p>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading">Pages</h3>
+        <ul class="footer-nav">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="analyze.html">Analyze Script</a></li>
+          <li><a href="report.html">Report</a></li>
+          <li><a href="plans.html">Plans &amp; Guide</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading">Program &amp; Sponsors</h3>
+        <div class="sponsor-pills" aria-label="Organizers and sponsors">
+          <span class="sponsor-pill">The AI Academy Nigeria</span>
+          <span class="sponsor-pill">Meta</span>
+          <span class="sponsor-pill">RAIN</span>
+          <span class="sponsor-pill">3MTT</span>
+          <span class="sponsor-pill">NITDA / NCAIR</span>
+          <span class="sponsor-pill">FMCIDE</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-note">
+        Independent study aid — does not officially grade, represent, or affiliate with WAEC, NECO, JAMB, or university senate examinations.
+      </p>
+      <p class="footer-copy">© 2026 Rizqah Olajide Adedokun · AI Study Feedback Coach</p>
+    </div>
+  </div>
+</footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

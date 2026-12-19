@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Analyze Script — AI Study Feedback Coach</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-icon" aria-hidden="true">🎓</span>
+        <span class="brand-text">
+          <span class="brand-name">AI Study Feedback Coach</span>
+          <span class="brand-sub">Smart Exam Recovery for Nigerian Students</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="analyze.html" class="active">Analyze Script</a>
+        <a href="report.html">Report</a>
+        <a href="plans.html">Plans & Guide</a>
+      </nav>
+      <div class="auth-button-group">
+        <button type="button" class="btn-nav-signin" data-auth="signin">Sign In</button>
+        <button type="button" class="btn-nav-signup" data-auth="signup">Sign Up</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container page-main">
+    <section class="card workspace-card">
+      <h1>Submit Your Marked Script for Real-Time Analysis</h1>
+      <p class="muted-note">
+        Every report is generated live from your actual submission. No demo or preloaded mock grades are used.
+      </p>
+
+      <div id="statusBanner" class="status-banner hidden" role="alert"></div>
+
+      <form id="analyzeForm" class="workspace-grid" novalidate>
+        <div class="form-col">
+          <label for="level">Education Level</label>
+          <select id="level" name="level" required>
+            <option value="Secondary">Secondary (WAEC / NECO / JAMB prep)</option>
+            <option value="University">University / Polytechnic</option>
+          </select>
+
+          <label for="subject">Subject / Course</label>
+          <input id="subject" name="subject" type="text" placeholder="e.g. Mathematics, Biology, GST 101" required maxlength="80" />
+
+          <div class="score-row">
+            <div>
+              <label for="score">Current Score (/100)</label>
+              <input id="score" name="score" type="number" min="0" max="100" value="45" required />
+            </div>
+            <div>
+              <label for="targetScore">Target Score (/100)</label>
+              <input id="targetScore" name="targetScore" type="number" min="1" max="100" value="75" required />
+            </div>
+          </div>
+
+          <div class="disclaimer-box">
+            <strong>Independent Study Aid:</strong> Results are for study practice only and do not represent official WAEC, NECO, JAMB, or university senate grading.
+          </div>
+        </div>
+
+        <div class="form-col">
+          <div class="tab-row" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="text" role="tab" aria-selected="true">Paste Text</button>
+            <button type="button" class="tab-btn" data-tab="photo" role="tab" aria-selected="false">Upload Script Photo</button>
+          </div>
+
+          <div id="tabText" class="tab-panel">
+            <label for="scriptText">Questions, Your Answers &amp; Marked Corrections</label>
+            <textarea
+              id="scriptText"
+              name="scriptText"
+              rows="8"
+              maxlength="12000"
+              placeholder="Paste the exam questions, what you wrote, and any marks or corrections..."
+            ></textarea>
+            <small class="hint-text">Minimum 20 characters • Max 12,000 characters</small>
+          </div>
+
+          <div id="tabPhoto" class="tab-panel hidden">
+            <label for="scriptPhoto" class="upload-dropzone">
+              <span><strong>Click to upload a clear, well-lit script photo</strong></span>
+              <span class="hint-text">Accepts JPEG, PNG, or WebP (Max 5 MB)</span>
+              <input id="scriptPhoto" type="file" accept="image/jpeg,image/png,image/webp" class="sr-only" />
+            </label>
+            <div id="photoPreviewWrap" class="photo-preview hidden">
+              <img id="photoPreviewImg" alt="Uploaded exam script preview" />
+              <div class="photo-meta">
+                <span id="photoMetaText"></span>
+                <button type="button" id="removePhotoBtn" class="btn-link">Remove Photo</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="submit-row">
+            <button type="submit" id="submitBtn" class="btn btn-primary">
+              Analyze My Script →
+            </button>
+            <button type="button" id="retryBtn" class="btn btn-secondary hidden">
+              Retry Request
+            </button>
+            <button type="button" id="clearFormBtn" class="btn-link">Clear Form</button>
+          </div>
+          <p id="loadingNote" class="hint-text hidden">
+            Analyzing your script in real time… This may take a few seconds during peak demand.
+          </p>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer" aria-label="Site footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div class="footer-brand">
+          <span class="footer-badge" aria-hidden="true">🎓</span>
+          <div>
+            <strong>AI Study Feedback Coach</strong>
+            <p class="footer-muted">Real-time exam recovery with zero mock data.</p>
+          </div>
+        </div>
+        <p class="footer-credit">Built by <strong>Rizqah Olajide Adedokun</strong></p>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading">Pages</h3>
+        <ul class="footer-nav">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="analyze.html">Analyze Script</a></li>
+          <li><a href="report.html">Report</a></li>
+          <li><a href="plans.html">Plans &amp; Guide</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading">Program &amp; Sponsors</h3>
+        <div class="sponsor-pills" aria-label="Organizers and sponsors">
+          <span class="sponsor-pill">The AI Academy Nigeria</span>
+          <span class="sponsor-pill">Meta</span>
+          <span class="sponsor-pill">RAIN</span>
+          <span class="sponsor-pill">3MTT</span>
+          <span class="sponsor-pill">NITDA / NCAIR</span>
+          <span class="sponsor-pill">FMCIDE</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-note">
+        Independent study aid — does not officially grade, represent, or affiliate with WAEC, NECO, JAMB, or university senate examinations.
+      </p>
+      <p class="footer-copy">© 2026 Rizqah Olajide Adedokun · AI Study Feedback Coach</p>
+    </div>
+  </div>
+</footer>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "name": "ai-study-feedback-coach",
+  "version": "1.0.0",
+  "description": "**The AI Academy Nigeria (including this Ideathon stage) is sponsored by Meta, implemented by RAIN (Robotics and Artificial Intelligence Nigeria), and run in collaboration with 3MTT, NITDA/NCAIR, and FMCIDE (Federal Ministry of Communications, Innovation and Digital Economy).**",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Raola-max/AI-Study-Feedback-Coach.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Raola-max/AI-Study-Feedback-Coach/issues"
+  },
+  "homepage": "https://github.com/Raola-max/AI-Study-Feedback-Coach#readme"
+}
