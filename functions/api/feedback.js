@@ -1,4 +1,35 @@
+import { json, parseCookies } from "./auth/_crypto.js";
+
+
+
 const MODELS = ["gemini-3.5-flash-lite", "gemini-2.5-flash"];
+
+export async function requireSessionUser(request, env) {
+  if (!env.AUTH_KV) {
+    return { error: json({ error: "AUTH_KV binding is not configured." }, 500) };
+  }
+
+  const cookies = parseCookies(request.headers.get("Cookie"));
+  const token = cookies.aisfc_session;
+  if (!token) {
+    return { error: json({ error: "Please sign in or create an account first." }, 401) };
+  }
+
+  const session = await env.AUTH_KV.get(`session:${token}`, "json");
+  if (!session?.email) {
+    return { error: json({ error: "Session expired. Please sign in again." }, 401) };
+  }
+
+  const user = await env.AUTH_KV.get(`user:${session.email}`, "json");
+  if (!user) {
+    return { error: json({ error: "Account not found. Please sign in again." }, 401) };
+  }
+
+  return { user: { id: user.id, name: user.name, email: user.email, role: user.role } };
+}
+
+const auth = await requireSessionUser(request, env);
+if (auth.error) return auth.error;
 
 export async function onRequestPost(context) {
   const { request, env } = context;
